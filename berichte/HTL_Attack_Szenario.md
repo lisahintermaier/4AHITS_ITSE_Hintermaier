@@ -134,10 +134,6 @@ DELAY 700
 STRING powershell -ExecutionPolicy Bypass -WindowStyle Maximized -File "$env:TEMP\spiel.ps1"
 ENTER
 ```
-
-### Mimikatz im Proof-of-Concept zu Windows-Anmeldedaten
-
-
 ### Erklärung zu dem Spiel: 
 Es ist ein einfaches Zahlenraten-Spiel in der PowerShell:
 
@@ -153,6 +149,80 @@ Dieses Spiel wurde über einen Rubber Ducky gestartet.
 Zum Schluss habe ich noch einen Timer eingebaut, damit man den Rubber Ducky einstecken kann, bevor der Schüler: inn den Raum betritt, damit die Schüler nichts davon mitbekommen. 
 
 KI Aufwand: Zuerst haben wir Ideen gesammelt, welche Spiele man einbauen kann und welche Spiele auch lustig für die Schüler sind. Dannach habe ich versucht ein Grundkonzept für das Spiel aufzubauen. Die Grund Ansätze des Spieles haben funktioniert, jedoch habe ich es in C geschrieben und  habe dann mit der KI (Crock) darüber gearbeitet, dass man es auf den Rubber Ducky spielen kann und dann auch auf der PowerShell ausführen kann. 
+
+### Mimikatz im Proof-of-Concept zu Windows-Anmeldedaten - Petra 
+
+### Was ist Mimikatz?
+Mimikatz ist ein Open-Source-Tool mit dem man eine Windows Sicherheitslücke zeigen kann: Windows speichert Anmeldeinformationen (Passwörter, Hashes, Kerberos-Tickets) teilweise im Klartext im Arbeitsspeicher des Prozesses lsass.exe (Local Security Authority Subsystem Service). Mimikatz liest diesen Speicher aus und macht die dort liegenden Daten sichtbar.
+ 
+Mimikatz ist heutzutage ein Standardwerkzeug in Penetrationstests, wird aber auch von Angreifern missbraucht. 
+Es ist kein Virus, es verbreitet sich nicht selbst, installiert keine Hintertüren und greift nicht auf das Netzwerk zu. 
+Es liest nur den lokalen Speicher des Rechners aus, auf dem es ausgeführt wird.
+
+**Kernfunktion für unseren PoC:**
+ 
+```privilege::debug``` – verschafft dem Tool Debug-Rechte (Voraussetzung für den Speicherzugriff).
+```sekurlsa::logonpasswords``` – liest Anmeldedaten (Benutzername, Domäne, NTLM-Hash, teils Klartextpasswort) aus dem LSASS-Speicher.
+ 
+### Versuch
+ 
+Ursprünglich war der Plan, Mimikatz auf einem Rubber Ducky auszuführen, nachdem man sich auf dem Rechner angemeldet hat.
+ 
+1. Mimikatz von der offiziellen GitHub-Seite heruntergeladen und entpacken.     (https://github.com/gentilkiwi/mimikatz/releases)      
+![](https://github.com/user-attachments/assets/89b5aa22-8e5f-4275-aeb5-5ba2e71a44af)        
+
+2. Windows Defender erkannte das Tool sofort als „HackTool" und blockierte Download.
+3. Windows Defender und den Browser SmartScreen ausschalten
+4. zusätzlich Ordnerausschluss in den Defender-Einstellungen (da darf was "bösartiges" liegen)
+5. Ausführung von Mimikatz.exe als Administrator auf dem Schulrechner (da konnte man sich Admin Rechte geben) 
+### Testbefehle:     
+```privilege::debug``` -> erfolgreich (Antwort = Privilege '20' OK).         
+
+![](https://github.com/user-attachments/assets/1882a785-0155-44e7-bd56-9d7ad3c2dd41)       
+
+``sekurlsa::logonpasswords``` -> schlug fehl (Antwort =  ERROR kuhl_m_sekurlsa_acquireLSA)  
+
+![](https://github.com/user-attachments/assets/d9b1f980-c421-4839-b456-7f5774bca897)        
+
+
+- Der Fehler *acquireLSA* bedeutet, dass Windows den Zugriff auf den LSASS-Speicher verweigert. 
+- Ursache: LSA-Schutz (RunAsPPL) -> ab Windows 11 bei Neuinstallationen standardmäßig aktiv 
+- kennzeichnet *lsass.exe* als geschützten Prozess, sogar mit Administratorrechte kann man den Speicher nicht auslesen
+- es kann Credential Guard aktiv sein ->  Anmeldeinformationen werden in einer virtualisierten Umgebung isoliert und Auslesen von Klartextpasswörter vollständig verhindert
+
+ 
+ 
+```lsadump::sam``` -> teilweise (Antwort = Domain und Syskey + Zugriff verweigert)
+ 
+Es versucht lokale Benutzer-Hashes direkt aus der SAM-Datenbank der Festplatte zu lesen      
+![](https://github.com/user-attachments/assets/2db09093-cf7f-4dde-a052-6a1be5ce9617)      
+
+
+Syskey wird verwendet, um den Boot Key der SAM-Datenbank und andere Systemgeheimnisse zu schützen. 
+*SAM = Security Account Manager (Sicherheitskonten-Manager)* -> lokale Benutzerkontodatenbank von Windows
+ 
+---
+ 
+**SAM entschlüsseln?**
+ 
+Um lokale Benutzer-Hashes aus der SAM zu entschlüsseln, benötigt man:
+ 
+- Die SAM-Registrierungsdatei (die verschlüsselten Hashes)
+- Den Boot Key
+Wenn man wie hier nur den "Syskey" hat, aber keine SYSTEM-Registrierungsdatei oder keinen extrahierten Boot Key, kann man (leider) die SAM nicht enschlüsseln.
+ 
+---
+ 
+Ein Wechsel auf ältere Mimikatz-Versionen (2.1.1, 2.2.1) brachte keine Änderung.
+ 
+ 
+### Endergebnis
+*Der Angriff ist an den Sicherheitsmechanismen von Windows 11 gescheitert.*
+Dieser Versuch zeigt nicht, dass Mimikatz nicht funktioniert, sondern dass die Sicherheitsmechanismen von Windows 11 stärker sind und es gute Gegenmaßnahmen gegen *Credential Dumping* (Anmeldeinformationsdiebstahl) gibt. Die mehrschichtigen Schutzmechanismen (LSA Protection, Credential Guard, Defender-Signaturen) haben den Versuch abgewehrt bzw. blockiert.
+ 
+ 
+*Die KI Deepseek hat bei allgemeinen Fragen geholfen wie z.B. "Was macht Mimikatz" und bei der Suche von bestimmten Befehlen. 
+Anhand der Information wurden die Texte selbst geschrieben.*
 
 
 
