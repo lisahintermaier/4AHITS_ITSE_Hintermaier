@@ -2,6 +2,7 @@ Gruppen Mitglieder: Petra Bernroitner, Lisa Hintermaier, Sarah Krottenhammer
 Fach: ITSE5- Übungen
 Datum: 09.11.2026, 16.11.2026, 26.11.2026, 27.11.2026
 
+---
 
 ## Darstellung der Idee: 
 Wir wollen einen Rubber Ducky erstellen, der an die Schul PCs angeschlossen wird und von bestimmten Schülern die     
@@ -15,6 +16,10 @@ nicht mehr aus des Speil raus.
 Unsere Zielgruppe sind die Schüler und Schülerinnen der 4 AHITS, die in dem Raum Infotech an dem PCs arbeiten. 
 
 ### Bezug zu realen Angriffen:
+
+---
+
+## Ethnischer Rahmen
 
 ## Umsetzung: 
 ### Architektur des Systems: 
@@ -150,6 +155,8 @@ Zum Schluss habe ich noch einen Timer eingebaut, damit man den Rubber Ducky eins
 
 KI Aufwand: Zuerst haben wir Ideen gesammelt, welche Spiele man einbauen kann und welche Spiele auch lustig für die Schüler sind. Dannach habe ich versucht ein Grundkonzept für das Spiel aufzubauen. Die Grund Ansätze des Spieles haben funktioniert, jedoch habe ich es in C geschrieben und  habe dann mit der KI (Crock) darüber gearbeitet, dass man es auf den Rubber Ducky spielen kann und dann auch auf der PowerShell ausführen kann. 
 
+---
+
 ### Mimikatz im Proof-of-Concept zu Windows-Anmeldedaten - Petra 
 
 ### Was ist Mimikatz?
@@ -201,7 +208,7 @@ Es versucht lokale Benutzer-Hashes direkt aus der SAM-Datenbank der Festplatte z
 Syskey wird verwendet, um den Boot Key der SAM-Datenbank und andere Systemgeheimnisse zu schützen. 
 *SAM = Security Account Manager (Sicherheitskonten-Manager)* -> lokale Benutzerkontodatenbank von Windows
  
----
+
  
 **SAM entschlüsseln?**
  
@@ -211,20 +218,16 @@ Um lokale Benutzer-Hashes aus der SAM zu entschlüsseln, benötigt man:
 - Den Boot Key
 Wenn man wie hier nur den "Syskey" hat, aber keine SYSTEM-Registrierungsdatei oder keinen extrahierten Boot Key, kann man (leider) die SAM nicht enschlüsseln.
  
----
- 
 Ein Wechsel auf ältere Mimikatz-Versionen (2.1.1, 2.2.1) brachte keine Änderung.
- 
  
 ### Endergebnis
 *Der Angriff ist an den Sicherheitsmechanismen von Windows 11 gescheitert.*
 Dieser Versuch zeigt nicht, dass Mimikatz nicht funktioniert, sondern dass die Sicherheitsmechanismen von Windows 11 stärker sind und es gute Gegenmaßnahmen gegen *Credential Dumping* (Anmeldeinformationsdiebstahl) gibt. Die mehrschichtigen Schutzmechanismen (LSA Protection, Credential Guard, Defender-Signaturen) haben den Versuch abgewehrt bzw. blockiert.
  
- 
 *Die KI Deepseek hat bei allgemeinen Fragen geholfen wie z.B. "Was macht Mimikatz" und bei der Suche von bestimmten Befehlen. 
 Anhand der Information wurden die Texte selbst geschrieben.*
 
-
+---
 
 ### Aufgabenverteilung:
 Petra Bernroitner: 
