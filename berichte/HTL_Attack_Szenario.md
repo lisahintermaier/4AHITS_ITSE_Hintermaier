@@ -1,6 +1,6 @@
-Gruppen Mitglieder: Petra Bernroitner, Lisa Hintermaier, Sarah Krottenhammer
-Fach: ITSE5- Übungen
-Datum: 09.11.2026, 16.11.2026, 26.11.2026, 27.11.2026
+Gruppen Mitglieder: Petra Bernroitner, Lisa Hintermaier, Sarah Krottenhammer          
+Fach: ITSE5- Übungen        
+Datum: 09.11.2026, 16.11.2026, 26.11.2026, 27.11.2026         
 
 ---
 
@@ -230,6 +230,6 @@ Anhand der Information wurden die Texte selbst geschrieben.*
 ---
 
 ### Aufgabenverteilung:
-Petra Bernroitner: 
-Lisa Hintermaier: Entwicklung des Spiel, anpassung 
+Petra Bernroitner: Mimikatz
+Lisa Hintermaier: Entwicklung des Spiel, Anpassungen mit Sarah 
 Sarah Krottenhammer: 
