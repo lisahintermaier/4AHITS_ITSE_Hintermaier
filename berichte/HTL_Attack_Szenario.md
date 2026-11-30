@@ -95,10 +95,10 @@ Nach dem Einstecken des USB Rubber Duckys wird eine gefälschte Sicherheitsmeldu
            
 ```    
 ATTACKMODE HID STORAGE    
-```    
+```     
 Durch diesen Befehl wird der Rubber Ducky gleichzeitig als Tastatur und als USB-Speichergerät erkannt. Dadurch kann er Tastatureingaben senden und gleichzeitig Dateien auf dem Stick speichern.      
  
-```   
+```    
 DELAY 60000     
 ...        
 ```
@@ -109,7 +109,8 @@ Mit Delay werden mehrere Verzögerungen eingebaut. Dadurch hat der Benutzer Zeit
 GUI r
 STRING powershell -NoP -ep Bypass
 ENTER
-```   
+```
+
 Mit der Tastenkombination Windows + R wird das Ausführen-Fenster geöffnet. Anschließend wird PowerShell gestartet.
 (`-NoP` = kein Profil laden und`-ep Bypass` = Execution Policy wird umgangen)
  
@@ -141,13 +142,15 @@ Hier wird auf die Bestätigung und Abfrage der Anmeldedaten gewartet.
 $d = (Get-Volume -FileSystemLabel DUCKY ...).DriveLetter
 ...
 "Username: ... Password: ... Zeit: ..." | Out-File "$d`:\HTL_Creds.txt"
-```
+```   
 Zuerst wird der Laufwerksbuchstabe des Rubber Duckys ermittelt (über die Bezeichnung „DUCKY“). Dann werden Benutzername, Passwort und Uhrzeit in die Datei HTL_Creds.txt auf dem Stick geschrieben.
  
-###KI-Verwendung
+### KI-Verwendung
 Den Aufbau des Skripts habe ich mir selbst überlegt und die Umsetzung auch zuerst ohne Hilfe versucht. Aufgrund der fremden Syntax bzw. Programmiersprache habe ich dann die KI „Grok“ als Hilfestellung für das richtige Formulieren der Befehle genommen und dabei überprüft, ob die von KI vorgeschlagenen Befehle Sinn machen und an dieser Stelle wirklich passen.
 
-#### Code von Spiel - Lisa: 
+
+             
+### Code von Spiel - Lisa: 
   
 ``` ssh 
 REM 5 Minuten warten (5 * 60 * 1000 = 300000 ms)
