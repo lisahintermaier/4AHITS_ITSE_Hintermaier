@@ -408,6 +408,12 @@ ENTER
 
 ```    
 
+### Fotos zur Darstellung des Angriffes:      
+![](https://github.com/user-attachments/assets/da097547-e471-4806-a2b0-4e411c1cfcb9)     
+![](https://github.com/user-attachments/assets/3556df46-af07-43bd-96c9-f5980382e61e)         
+![](https://github.com/user-attachments/assets/5d454baa-2b30-4c4e-85cd-b9aa41295ef9)        
+![](https://github.com/user-attachments/assets/1a849ffc-07bc-4a9c-a321-c8cf44ed57ef)         
+
 
 
 ### Mimikatz im Proof-of-Concept zu Windows-Anmeldedaten - Petra 
