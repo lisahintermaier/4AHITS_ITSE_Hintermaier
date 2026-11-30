@@ -25,9 +25,9 @@ Schüler:innen der 4AHITS
 
 ### Bezug zu realen Angriffen          
 Unsere Idee ähnelt mehreren realen Angriffsmethoden:         
-1)       Manipulierte USB-Geräte, die sich als Tastatur ausgeben und dadurch Befehle auf einem fremden Computer ausführen.    
-2)       Credential Phishing: Durch gefälschte Anmeldefenster werden Benutzer dazu verleitet, ihre Zugangsdaten preiszugeben.    
-3)       Ransomware / Screen Locker: Das Zahlenrate-Spiel ähnelt Screen-Locker-Angriffen, bei welchen der Zugriff auf den Computer durch eine Bildschirmsperre eingeschränkt wird. Im Gegensatz zu klassischer Ransomware wird bei unserer Idee kein Lösegeld gefordert.       
+1) Manipulierte USB-Geräte, die sich als Tastatur ausgeben und dadurch Befehle auf einem fremden Computer ausführen.    
+2) Credential Phishing: Durch gefälschte Anmeldefenster werden Benutzer dazu verleitet, ihre Zugangsdaten preiszugeben.    
+3) Ransomware / Screen Locker: Das Zahlenrate-Spiel ähnelt Screen-Locker-Angriffen, bei welchen der Zugriff auf den Computer durch eine Bildschirmsperre eingeschränkt wird. Im Gegensatz zu klassischer Ransomware wird bei unserer Idee kein Lösegeld gefordert.       
 
 ### Real ausgeführter, ähnlicher Angriff:
 FIN7 – BadUSB-Angriff
