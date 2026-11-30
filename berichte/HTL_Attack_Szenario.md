@@ -36,7 +36,10 @@ Nach dem Anschließen erkannte der Computer das Gerät als Tastatur. Der USB-Sti
 
 ---
 
-## Ethnischer Rahmen
+## Ethischer Rahmen (Freigabe, eigene Regeln, Aufklärung der Betroffenen)
+
+
+---
 
 ## Umsetzung: 
 ### Architektur des Systems: 
