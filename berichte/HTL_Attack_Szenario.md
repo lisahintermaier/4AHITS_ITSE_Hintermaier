@@ -159,6 +159,7 @@ DELAY 700
 STRING powershell -ExecutionPolicy Bypass -WindowStyle Maximized -File "$env:TEMP\spiel.ps1"
 ENTER
 ```
+
 ### Erklärung zu dem Spiel: 
 Es ist ein einfaches Zahlenraten-Spiel in der PowerShell:
 
@@ -168,10 +169,13 @@ Bei jedem Tipp bekommt man die Rückmeldung „Zu niedrig!“ oder „Zu hoch!�
 Wenn die richtige Zahl erraten wird → Gewinn-Meldung.
 Wenn die Zeit abläuft → die gesuchte Zahl wird angezeigt.
 
-Danach erscheint die Aufklärungs-Meldung:
-Dieses Spiel wurde über einen Rubber Ducky gestartet.
+Danach erscheint die Aufklärungs-Meldung:             
+Dieses Spiel wurde über einen Rubber Ducky gestartet.       
+Das Spiel schließt sich bewusst nicht automatisch, nachdem die Zahl erraten wurde oder die Zeit abgelaufen ist. Stattdessen bleibt das maximierte Fenster offen und lässt sich nicht einfach „wegklicken“. Damit bauen wir eine zweite Challenge ein: Die Schüler müssen selbst erkennen, dass im Hintergrund ein Prozess läuft, und diesen gezielt über den Task-Manager beenden.
 
 Zum Schluss habe ich noch einen Timer eingebaut, damit man den Rubber Ducky einstecken kann, bevor der Schüler: inn den Raum betritt, damit die Schüler nichts davon mitbekommen. 
+
+
 
 KI Aufwand: Zuerst haben wir Ideen gesammelt, welche Spiele man einbauen kann und welche Spiele auch lustig für die Schüler sind. Dannach habe ich versucht ein Grundkonzept für das Spiel aufzubauen. Die Grund Ansätze des Spieles haben funktioniert, jedoch habe ich es in C geschrieben und  habe dann mit der KI (Crock) darüber gearbeitet, dass man es auf den Rubber Ducky spielen kann und dann auch auf der PowerShell ausführen kann. 
 
@@ -227,7 +231,6 @@ Es versucht lokale Benutzer-Hashes direkt aus der SAM-Datenbank der Festplatte z
 
 Syskey wird verwendet, um den Boot Key der SAM-Datenbank und andere Systemgeheimnisse zu schützen. 
 *SAM = Security Account Manager (Sicherheitskonten-Manager)* -> lokale Benutzerkontodatenbank von Windows
- 
 
  
 **SAM entschlüsseln?**
@@ -246,6 +249,35 @@ Dieser Versuch zeigt nicht, dass Mimikatz nicht funktioniert, sondern dass die S
  
 *Die KI Deepseek hat bei allgemeinen Fragen geholfen wie z.B. "Was macht Mimikatz" und bei der Suche von bestimmten Befehlen. 
 Anhand der Information wurden die Texte selbst geschrieben.*
+
+---
+
+## Durchführung:
+
+Die zwei Rubber Duckys die wir präperiert haben stecken wir in der Stunde bevor die 4 AHITS kommt in zwei ausgewählte PCs. Bis der Timer abgelaufen ist können die Schüler und Schülerinnen ganz normal am PC arbeiten, und merken gar nichts davon. Wenn dann die 20 Minuten abgelaufen sind, öffnet sich das Ausführen-Fenster (Win+R) und die PowerShell wird geöffnet und der Code wird automatisch eingespielt. Während der Code eingespielt wird kann nichts mehr anklicken. Dannach erscheint das Eingabe Feld für die Benutzerdaten. Nachdem der Schüler dann Benutzername und Passwort eingegeben hat wird das Spiel gestartet, auch dieses Spiel kann man nicht mehr wegklicken, man muss es per Taskmanager stoppen. Die Benutzerdaten können wir dann über den Rubber Ducky einsehen. 
+
+---
+
+## Zusammenfassung der Ergebnisse: 
+
+---
+
+
+## Gegenmaßnahmen: Woran erkennt man den Angriff, wie schützt man sich? 
+
+1) Unbekannter USB-Stick am PC –  Vor dem Anmelden kurz prüfen, was in den USB-Ports steckt. Zudem keine fremden USB-Sticks einstecken, die davor nicht geprüft werden. 
+2) Tastatur „tippt von selbst“ – beim unserem Angriff öffnet sich plötzlich das Ausführen-Fenster (Win+R), PowerShell startet, Text erscheint ohne das man etwas tun muss.       
+3) Unerwartetes Anmelde-/Credentials-Fenster – ein echtes Windows fragt nach der Anmeldung  nicht nochmal nach Benutzername und Passwort. So ein Fenster mitten in der Sitzung ist verdächtig. Zudem lässt sich das Fenster nicht einfach schließen, das deutet auf bösartigen code hin.           
+
+---
+
+
+## Reflexion: Was würdet ihr anders machen?
+Das Projekt hat uns gezeigt, wie stark moderne Sicherheitsmechanismen sind – und das war gleichzeitig unsere größte Hürde. Unsere ursprüngliche Idee, die Anmeldedaten direkt beim Login abzufangen, ließ sich wegen Secure Sign-In nicht umsetzen. Beim nächsten Mal würden wir die Sicherheitskonfiguration der Ziel-PCs früher testen, bevor wir ein Konzept festlegen. So hätten wir uns die Planungsarbeit an einer Idee gespart, die technisch von Anfang an nicht funktionieren konnte, und von Beginn an auf die umgesetzte Variante mit dem Credentials-Fenster gesetzt.               
+ 
+Ähnlich war es beim Mimikatz-Versuch: Der Angriff ist an LSA Protection, Credential Guard und dem Windows Defender gescheitert. Das war kein Fehler von uns, sondern ein Zeichen dafür, dass Windows 11 gut abgesichert ist. Trotzdem würden wir im Nachhinein schon vorab prüfen, ob RunAsPPL und Credential Guard aktiv sind, um den Aufwand  einschätzen zu können. Interessant wäre gewesen, den Versuch zusätzlich auf einem älteren oder bewusst unsicher konfigurierten Testsystem durchzuführen, um den Unterschied zwischen geschützten und ungeschützten Rechnern direkt zu zeigen.               
+
+Beim Spiel selbst hat uns vor allem die Entwicklung Zeit gekostet, weil wir es zuerst in C aufgebaut und erst später auf PowerShell bzw. den Rubber Ducky umgestellt haben. Hätten wir von Anfang an in PowerShell gearbeitet, wäre der Weg kürzer gewesen.                
 
 ---
 
