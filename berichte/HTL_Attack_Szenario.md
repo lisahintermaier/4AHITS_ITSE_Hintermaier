@@ -52,7 +52,7 @@ Das Ziel ist es zu sensibilisieren, dass auch in einer gewohnten bzw. "geschütz
 
 ## Umsetzung:
 
-### Umsetzung: Anmeldedaten abfragen
+### Umsetzung: Anmeldedaten abfragen - Sarah
 
 ```text
 REM HTL Braunau - Anmeldedaten abfragen und speichern
