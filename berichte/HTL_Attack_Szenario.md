@@ -250,6 +250,6 @@ Anhand der Information wurden die Texte selbst geschrieben.*
 ---
 
 ### Aufgabenverteilung:
-Petra Bernroitner: Mimikatz
-Lisa Hintermaier: Entwicklung des Spiel, Anpassungen mit Sarah 
+Petra Bernroitner: Mimikatz         
+Lisa Hintermaier: Entwicklung des Spiel + Anpassungen mit Sarah, damit das Spiel mit dem Abfangen der Daten zusammenhängt    
 Sarah Krottenhammer: 
