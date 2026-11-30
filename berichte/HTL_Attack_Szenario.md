@@ -4,18 +4,35 @@ Datum: 09.11.2026, 16.11.2026, 26.11.2026, 27.11.2026
 
 ---
 
-## Darstellung der Idee: 
-Wir wollen einen Rubber Ducky erstellen, der an die Schul PCs angeschlossen wird und von bestimmten Schülern die     
-Benutzerdaten: Benutzername und Passwort abfängt.        
-Es soll nach der Anmeldung ein Spiel gestartet werden, dass dann für 5 Minuten läuft und der Schüler kommt dann      
-nicht mehr aus des Speil raus.
+# Bericht PhishnGame
 
-### Angriffsart: 
+## Darstellung der Idee (Angriffsart, Zielgruppe, Bezug zu realen Angriffen)
 
-### Zielgruppe: 
-Unsere Zielgruppe sind die Schüler und Schülerinnen der 4 AHITS, die in dem Raum Infotech an dem PCs arbeiten. 
+### Unsere ursprüngliche Idee:
+Bei der Benuteranmeldung am Schul-PC wird mittels RubberDucky der Benutzer und das Passwort abgefangen. Dann melden wir uns als Angreifer bei dem abgefangenen Benutzer an und spielen per Powershell ein Spiel ein, dass bei der nächsten Anmeldung des Victims für einige Minuten ausgeführt wird. Dieser kann das Spiel dann erst nach dem Gewinn wieder verlassen.           
+Aufgrund gewisser Probleme (genauer beschrieben in der Umsetzung) mussten wir unsere Idee ändern.
+### Endgültige Idee:
+Da wir bei der Anmeldung die Benutzerdaten nicht abfragen können aufgrund von Secure Sign-In, fragen wir diese erst nach der Anmeldung ab. Dazu wird ein Credentials-Fenster geöffnet, wo im Angriffsfall der User seine Anmeldedaten eingibt. Diese werden dann in einem Textfile auf dem RubberDucky gespeichert. Bestätigt das Victim die Eingabe im Credentials-Fenster, wird vom RubberDucky ein Zahlenrate-Spiel ausgeführt, welches das Victim bis zum Erraten einer Zufallszahl nicht mehr verlassen kann. Der RubberDucky wird dabei in einen USB-Port des Schul-PCs gesteckt.      
+Gleichzeitig können 2 Schüler:innen angegriffen werden, da 2 RubberDuckys zur Verfügung stehen.         
 
-### Bezug zu realen Angriffen:
+### Angriffsart:           
+Es handelt sich um einen Social -Engineering-Angriff in Kombination mit einem HID-basierten Angriff (HID = Human Interface Device).
+Es handelt sich um Social Engineering, da die Opfer durch ein Credentials-Fenster dazu verleitet werden, ihre persönlichen Anmeldedaten freiwillig einzugeben. Dabei wird das Vertrauen der Benutzer ausgenutzt, um an vertrauliche Informationen zu gelangen.
+Außerdem handelt sich um einen HID-basierten Angriff, da der Rubber Ducky vom Computer als gewöhnliche USB-Tastatur erkannt wird. Dadurch kann er automatisiert Tastatureingaben ausführen und Befehle auf dem Schul-PC auslösen.          
+                  
+### Zielgruppe:           
+Schüler:innen der 4AHITS            
+
+### Bezug zu realen Angriffen          
+Unsere Idee ähnelt mehreren realen Angriffsmethoden:         
+1)       Manipulierte USB-Geräte, die sich als Tastatur ausgeben und dadurch Befehle auf einem fremden Computer ausführen.    
+2)       Credential Phishing: Durch gefälschte Anmeldefenster werden Benutzer dazu verleitet, ihre Zugangsdaten preiszugeben.    
+3)       Ransomware / Screen Locker: Das Zahlenrate-Spiel ähnelt Screen-Locker-Angriffen, bei welchen der Zugriff auf den Computer durch eine Bildschirmsperre eingeschränkt wird. Im Gegensatz zu klassischer Ransomware wird bei unserer Idee kein Lösegeld gefordert.       
+
+### Real ausgeführter, ähnlicher Angriff:
+FIN7 – BadUSB-Angriff
+Die Cyberkriminelle Gruppe FIN7 verschickte USB-Sticks an Unternehmen in den USA. Die Sendungen enthielten gefälschte Geschenkkarten und sollten die Empfänger dazu verleiten, die USB-Sticks an ihre Computer anzuschließen.
+Nach dem Anschließen erkannte der Computer das Gerät als Tastatur. Der USB-Stick führte daraufhin automatisch Tastatureingaben aus, um Schadsoftware auf dem Computer auszuführen.       
 
 ---
 
