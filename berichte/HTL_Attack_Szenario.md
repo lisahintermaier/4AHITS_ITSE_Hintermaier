@@ -495,6 +495,14 @@ Die zwei Rubber Duckys die wir präperiert haben stecken wir in der Stunde bevor
 
 ## Zusammenfassung der Ergebnisse: 
 
+Unser Projekt bestand aus zwei Teilen mit gegensätzlichem Ergebnis. Der Social-Engineering- und HID-Angriff hat funktioniert: Der Rubber Ducky wird vom Schul-PC als Tastatur erkannt, öffnet automatisch die PowerShell und zeigt eine gefälschte Windows-Sicherheitsmeldung an. Gibt das Opfer daraufhin seine Anmeldedaten ein, werden Benutzername, Passwort und Uhrzeit in einer Textdatei auf dem Ducky gespeichert. Anschließend startet das Zahlenrate-Spiel, das sich nicht einfach schließen lässt und nur über den Task-Manager beendet werden kann. Durch zwei vorbereitete Rubber Duckys konnten
+zwei Schüler:innen gleichzeitig angegriffen werden. Da die Anmeldedaten nicht technisch "geknackt", sondern vom Opfer freiwillig eingegeben wurden – der Angriff funktioniert also über das Vertrauen der Benutzer, nicht über eine Sicherheitslücke.
+
+Der zweite Teil, das Auslesen der gespeicherten Windows-Anmeldedaten mit Mimikatz, ist dagegen gescheitert. Zwar ließ sich der Defender umgehen und der Debug-Befehl (privilege::debug) ausführen, das eigentliche Auslesen der Passwörter aus dem LSASS-Speicher (sekurlsa::logonpasswords) wurde aber durch die Schutzmechanismen von Windows 11 – LSA Protection (RunAsPPL) und vermutlich Credential Guard – blockiert. Auch der Umweg über die SAM-Datenbank und ältere Mimikatz-Versionen brachte keinen Erfolg.
+
+Insgesamt zeigt das Projekt deutlich: Technische Schutzmechanismen wie Secure Sign-In, LSA Protection und Credential Guard sind sehr wirksam und haben unsere Angriffe mehrfach gestoppt. Die größte Schwachstelle bleibt der Mensch – genau hier setzt unser Awareness-Ziel an. Wer unbekannte USB-Sticks prüft und bei unerwarteten Anmeldefenstern misstrauisch wird, kann genau diesen Angriff verhindern.
+
+
 ---
 
 
