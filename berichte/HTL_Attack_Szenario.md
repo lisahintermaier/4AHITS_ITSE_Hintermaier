@@ -500,8 +500,7 @@ zwei Schüler:innen gleichzeitig angegriffen werden. Da die Anmeldedaten nicht t
 
 Der zweite Teil, das Auslesen der gespeicherten Windows-Anmeldedaten mit Mimikatz, ist dagegen gescheitert. Zwar ließ sich der Defender umgehen und der Debug-Befehl (privilege::debug) ausführen, das eigentliche Auslesen der Passwörter aus dem LSASS-Speicher (sekurlsa::logonpasswords) wurde aber durch die Schutzmechanismen von Windows 11 – LSA Protection (RunAsPPL) und vermutlich Credential Guard – blockiert. Auch der Umweg über die SAM-Datenbank und ältere Mimikatz-Versionen brachte keinen Erfolg.
 
-Insgesamt zeigt das Projekt deutlich: Technische Schutzmechanismen wie Secure Sign-In, LSA Protection und Credential Guard sind sehr wirksam und haben unsere Angriffe mehrfach gestoppt. Die größte Schwachstelle bleibt der Mensch – genau hier setzt unser Awareness-Ziel an. Wer unbekannte USB-Sticks prüft und bei unerwarteten Anmeldefenstern misstrauisch wird, kann genau diesen Angriff verhindern.
-
+Insgesamt zeigt das Projekt: Technische Schutzmechanismen wie Secure Sign-In, LSA Protection und Credential Guard sind sehr wirksam und haben unsere Angriffe mehrfach gestoppt. Die größte Schwachstelle bleibt der Mensch – genau hier setzt unser Awareness-Ziel an. Wer unbekannte USB-Sticks prüft und bei unerwarteten Anmeldefenstern misstrauisch wird, kann genau diesen Angriff verhindern.
 
 ---
 
@@ -528,3 +527,4 @@ Beim Spiel selbst hat uns vor allem die Entwicklung Zeit gekostet, weil wir es z
 Petra Bernroitner: Mimikatz         
 Lisa Hintermaier: Entwicklung des Spiel + Anpassungen mit Sarah, damit das Spiel mit dem Abfangen der Daten zusammenhängt    
 Sarah Krottenhammer: Umsetzung der Anmeldedaten abfragen + Zusammenhang mit dem Spiel aufbauen mit Lisa
+Der Bericht und die allgemeine Recherche wurde von uns allen gemacht. 
