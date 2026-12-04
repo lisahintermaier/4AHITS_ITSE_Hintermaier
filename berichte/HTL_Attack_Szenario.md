@@ -502,6 +502,8 @@ Der zweite Teil, das Auslesen der gespeicherten Windows-Anmeldedaten mit Mimikat
 
 Insgesamt zeigt das Projekt: Technische Schutzmechanismen wie Secure Sign-In, LSA Protection und Credential Guard sind sehr wirksam und haben unsere Angriffe mehrfach gestoppt. Die größte Schwachstelle bleibt der Mensch – genau hier setzt unser Awareness-Ziel an. Wer unbekannte USB-Sticks prüft und bei unerwarteten Anmeldefenstern misstrauisch wird, kann genau diesen Angriff verhindern.
 
+Auswertungen aus den Angriffen: Unser Angriff hat leider nicht funktioniert, da die Schüler und Schülerinnen bevor der Rubber Ducky ausgelöst hat den Angriff schon erkannt haben und somit gleich gegengewirkt haben. Dies zeigt wiederrum das die Schüler und Schülerinnen schon sehr gut geschult sind. 
+
 ---
 
 
