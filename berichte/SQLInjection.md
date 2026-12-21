@@ -67,13 +67,111 @@ Sowohl `/login` , `/signup` als auch `/check-username` haben Formulare. Die Basi
 - /signup auch per POST mit dem gleichen Grund wie /login
 - /check-username übergibt per GET den angefragen username
 
+### Resource ID:
+![](https://github.com/user-attachments/assets/aba71590-1b59-4195-b93c-64b784e61f14)        
+
+Die Resource ID wird beim ersten Öffnen der Website in ein Cookie umgewandelt, damit immer die gleiche Datenbank adressiert wird. Sie wird bei jeder weiteren Request übergeben.
+
+` Cookie: session=
+.eJyrVirKTFGyUko1TTZPMzBM1U01MUzRNTG3SNa1NExL0zUxTjK3NDOyTEsySlLSUSpOLS7OzM-LR9ED0gLSAdKAor4WAPKeGsw.axxHjA.c3XMBV5DKss5q_Rp0a_CTw_VmCY`     
+
+### Erster Test:      
+
+Eingabe von `'` in `username`:        
+![](https://github.com/user-attachments/assets/07f4a73a-4b37-43fc-8796-64243baad4ce)         
+
+Eingabe von `'` in `password`:          
+ 
+![](https://github.com/user-attachments/assets/2240dbc7-3e2e-4674-941e-f159e4d52e79)       
+
 
 ### Übung 2.3 (Login-Bypass)    
-Die Überprüfung beim Login läuft im login Formular. Eine reine Prüfung im Browser kann man einfach umgehen, man schickst den Request  nicht über das Formular, sondern direkt. Dann wird die JS-Funktion nie ausgeführt.
+Die Response zeigt, dass die Eingabe mit der Funktion validateAlphanumeric im Brower per Java-Script überprüft wird. Das Problem dabei ist, dass nur der Browser prüft, ob eine Eingabe erlaubt ist, wobei der Server (und damit die Datenbank) das dann möglicherweise nicht mehr machen, wodurch beliebige Eingaben angenommen werden würden.
 
-Wir haben probiert, den Request im Burp abzufangen statt über das Formular. Dabei haben wir herausgefunden, dass der Benutzername stärker geprüft wird als das Passwort: dass es alphabetische Wörter sein müssen + eine bestimmte Länge.  
-Das Passwort hat diese Überprüfung der alphabetischen Zeichen nicht, man braucht nur eine bestimmte Länge. 
+![](https://github.com/user-attachments/assets/ea43e6e6-d7ee-4cdb-9281-8d338e01468d)       
+
+### Intercepter: On
+
+![](https://github.com/user-attachments/assets/55da4346-45c8-45ca-b7f9-7ff682e07fbd)     
+
+Wir haben probiert, den Request im Burp abzufangen statt über das Formular. Dabei haben wir herausgefunden, dass der Benutzername stärker geprüft wird als das Passwort: dass es alphanumerische Zeichen sein müssen + eine bestimmte Länge.  
+Das Passwort hat diese Überprüfung der alphanumerische Zeichen nicht, man braucht nur eine bestimmte Länge. 
 Deswegen haben wir dann probiert mit dem Passwort in die Website zu kommen, 
 
+### password-Feld: 
 
-Woran erkennen wir den Erfolg: 
+In der Response ist erkennbar, dass für password keine Überprüfung durch validateAlphanumeric stattfindet.
+
+```ssh
+usernameInput.addEventListener('input', () =>
+	{
+		validateInputLength(usernameInput, 'username-feedback');
+		validateAlphanumeric(usernameInput, 'username-feedback');
+	});
+
+passwordInput.addEventListener('input', () => 
+	validateInputLength(passwordInput, 'password-feedback'));
+ ``` 
+![](https://github.com/user-attachments/assets/7db7b1c4-0a09-4be9-9299-67098bf53125)       
+Anhand der Response ist ersichtlich, dass der Server die Eingabe im password-Feld auch nicht überprüft.     
+
+### Payload: 
+ 
+Die SQL-query sieht vermutlich so aus:   
+
+`WHERE username = 'username' AND password = 'password'`   
+
+Es könnte sein, dass danach noch andere Bedingungen abgefragt wurden, wodurch Klammern gesetzt wurden. Diese muss man dann in der Payload hinzufügen. Anhand der Fehlermeldung "''')" scheint dies der Fall zu sein.     
+
+Daraus wird die Payload konstruiert.
+
+`') OR 1=1 -- `
+
+- ' … schließt den string von password
+- ) … schließt die Klammern danach
+- OR 1=1 … ist immer true
+- -- … Kommentiert den Rest der Zeile (potentielle andere Bedingungen) aus und verhindert Syntax-Fehler. In sqlite ist nach dem -- ein ` ` nötig.
+
+### url-Encoded: 
+`%27%29+OR+1%3D1+--+`
+
+- `%27` … `'`
+- `%29` … `)`
+- `+` … ` `
+- `OR` … bleibt `OR`
+- `1` … bleibt `1`
+- `%3D` … `=`
+- `-` … bleibt `-`
+
+### Repeater:   
+![](https://github.com/user-attachments/assets/35fca09b-c078-4745-90c6-f9293609a0ca)       
+
+Rechts im Inspector sieht man welche value password hat und was sie decodiert bedeutet.
+
+### HTTP-Statuscode: 
+
+Der HTTP-Statuscode ist nun `HTTP/2 302 Found` , was bedeutet, dass der Login funktioniert hat. Außerdem sieht man im Body ein Redirect (dieser funktioniert natürlich nicht, weil Burp Suite sich nicht weiterleiten lässt), welcher auch bestätigt, dass das Login funktioniert hat.
+
+![](https://github.com/user-attachments/assets/fffe932d-71d0-4eca-9e12-4e48dd07175e)    
+
+Das Login funktioniert nur mit `') OR 1=1 --` , aber nicht mit `%27%29+OR+1%3D1+--+`.       
+
+## Übung 2.4 (Fremde Aufgabenliste)         
+
+![](https://github.com/user-attachments/assets/5a42196d-a016-42fe-acfd-e984aaf82a8f)     
+
+Bei einer Suche wird die Seite `/api/todo` abgefragt mit dem Parameter `?search= (GET)`. Dabei wird (ersichtlich in der Spalte `MIME type`) eine JSON-Datei zurückgegeben, welche `id`, `item`, `item_order`  und die `user_id` beinhaltet.
+
+Da in `/api/todo?search` nach dem `item` gesucht wird und nur items mit `user_id = 1` (unsere ID) angezeigt werden, ist wahrscheinlich eine SQL-Query wieder für die Ausgabe zuständig.
+
+### Alle Inhalte des eigenen users:     
+![](https://github.com/user-attachments/assets/c8024393-693a-47af-84ac-a5de330ed320)        
+
+Um alle Inhalte des users zu sehen kann man entweder die Query-Parameter bearbeiten, indem man `' --` einsetzt um den string zu schließen und dann den Rest auszukommentieren, oder man ruft einfach `/api/todo` im Browser auf:    
+
+![](https://github.com/user-attachments/assets/edea7e53-0cef-4f23-a74a-b381a98c4619)       
+
+
+### Alle Einträge von jedem user: 
+
+Nun gibt man in der url wieder die Payload ein, aber diesmal für den Parameter `search`.
