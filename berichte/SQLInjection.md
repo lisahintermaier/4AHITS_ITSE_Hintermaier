@@ -242,6 +242,12 @@ def login(username, password):
     conn.close()
     return user is not None
 ```        
+Anmerkung: Der Code wurde mithilfe von Claude erstellt.   
+         
+Prompt: Schreibe eine Python-Funktion login(username, password) mit sqlite3, die prüft, ob ein Benutzer mit diesem Benutzernamen und Passwort in der Datenbank existiert. Das Passwort soll vor dem Vergleich gehasht werden. Verwende ein Prepared Statement mit Platzhaltern (?), damit SQL Injection nicht möglich ist. Die Funktion soll True zurückgeben, wenn ein passender Eintrag gefunden wird, sonst False.        
+ 
+Erklärung zum Code: 
+Das eingegebene Passwort wird zuerst mit SHA-256 gehasht, weil in der Datenbank nur Hashwerte gespeichert sind. Danach wird ein Prepared Statement ausgeführt, bei dem die SQL-Abfrage fest im Code steht und die Benutzereingaben nur über die Platzhalter `?` eingesetzt werden. Die Datenbank behandelt diese Eingaben deshalb immer als Werte und nie als SQL-Code. So kann ein Payload wie `' OR 1=1 --` die Abfrage nicht verändern, sondern zählt einfach als falsches Passwort. Die Funktion gibt nur dann True zurück, wenn ein passender Eintrag gefunden wird, und SQL Injection ist dadurch nicht möglich.          
 
 Mechanismen zur Überprüfung wer du bist und was du sehen darfst: 
 	
