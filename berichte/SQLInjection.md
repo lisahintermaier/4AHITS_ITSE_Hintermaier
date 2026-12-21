@@ -1,7 +1,7 @@
 Teammitglieder: Jonas Pichler, Jan Gabriel, Lisa Hintermaier           
-Datum: 11.12.2026         
-Fach: ITSE5-Übungen                
-Link: https://www.franzmatejka.at/htl/doc/ITSI_5/itsi5-lecture/05_sqli_task_tracker.html                
+Datum: 11.12.2026, 18.12.2026, 21.12.2026              
+Fach: ITSE5-Übungen                 
+Link: https://www.franzmatejka.at/htl/doc/ITSI_5/itsi5-lecture/05_sqli_task_tracker.html                 
  
 
 # SQL Injection - North Pole Task Tracker         
@@ -19,38 +19,44 @@ UUIDv4 erzeugen:
 
 
 ### Übung 2.2 (Erkennung) 
-Bei der Website haben wir für Username und Passwort eine beliebige Eingabe gemacht.   
-Ein Logins wurden auf Burp Suite abgefangen.     
 
-Bei den Response:      
-Welche Seiten und Formulare gibt es:      
-![](https://github.com/user-attachments/assets/740f1ff2-0487-48e6-a990-fbd50ea1d623)     
+HTTP-History:     
 
+![](https://github.com/user-attachments/assets/c653d59d-a4e0-46f0-b16c-a5aa07e3a0ba)       
 
-An welche URL und mit welcher Methode schickt das Login-Formular seine Daten, wie heißen die Parameter:   
-Methode: Post         
-URL: /login        
-![](https://github.com/user-attachments/assets/f62b68f4-62ec-4775-ac32-a9a48882c0dd)      
+### Seiten, Formulare und Methoden
 
+### Seiten:    
+- `/` … erstmaliges Aufrufen, wodurch die Datenbank erstellt wird. Sie ist für den Exploit irrelevant.         
 
+- `/login` … zum Einloggen         
 
-Wo steckt deine Resource ID in den Requests:   
-wird in den Cookies gespeichert       
-![](https://github.com/user-attachments/assets/23a01057-d52a-42d8-9383-b5de611c5888)   
+- `/signup` … zum erstmaligen Anmelden (für uns irrelevant, da ein Invite Code benötigt wird)       
 
+- `/check-username` … überprüft, ob der username noch frei oder schon vergeben ist
 
-Im Eingabefeld ein Hochkomma eintippen:      
-![](https://github.com/user-attachments/assets/8cae6fb9-d17b-4e81-8e56-719f6c5b205b)   
+### Formulare         
+Sowohl `/login` , `/signup` als auch `/check-username` haben Formulare. Die Basis-url `/` wird in Resource ID genauer erklärt.         
 
-Beobachtung:    
-Es kommt eine Fehlermeldung, das nur alphabetische Benutzernamen gültig sind.   
-![](https://github.com/user-attachments/assets/acc1f438-1496-4561-8812-34cfe35e6400)        
+`/login` :     
 
-Welche Lücke entsteht, wenn Benutzereingaben ungeprüft in eine Datenbank Abfrage eingebaut werden:           
-Die Lücke entsteht, wenn der Entwickler die Eingabe direkt und ungeprüft in den SQL-String zusammenbaut:       
-` SELECT * FROM users WHERE name = '<Eingabe>' AND pw = '<Eingabe>'; `         
-Tippt man in das Feld ein einzelnes Hochkomma ', dann schließt man den String im Query, die SQL-Syntax wird kaputt. der Server wirft eine Fehlermeldung oder gibt Müll aus.    
+![](https://github.com/user-attachments/assets/2aa85af7-8954-40f0-8e04-e88c2fdaf0c0)       
 
+`/login` hat die Übergabeparameter username und password, welche in der Request (links unten) sowie im Inspector unter Request body parameters (rechts unten) zu sehen sind.   
+
+`/signup` :    
+
+![](https://github.com/user-attachments/assets/04290277-7bf5-4eee-8e7c-3e1754fbb64f)      
+
+`/signup` hat diesmal drei Übergabeparameter. Sowohl username und password wie `/login`, aber diesmal auch invite_code. Die Validierungs-Funktion ist jedoch nicht mehr auf der Client-Seite und eine SQL-Injection funktioniert hier nicht.
+
+`/check-username` :        
+
+![](https://github.com/user-attachments/assets/257f3902-4cc3-419c-96bc-a7d16465860f)          
+
+`/check-username` hat nur einen Übergabe-Parameter, aber diesmal mit GET. Die Response gibt eine Rückmeldung, ob der username noch frei ist.
+
+`{"available":true}`
 
 ### Übung 2.3 (Login-Bypass)    
 Die Überprüfung beim Login läuft im login Formular. Eine reine Prüfung im Browser kann man einfach umgehen, man schickst den Request  nicht über das Formular, sondern direkt. Dann wird die JS-Funktion nie ausgeführt.
