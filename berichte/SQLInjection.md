@@ -54,9 +54,19 @@ Sowohl `/login` , `/signup` als auch `/check-username` haben Formulare. Die Basi
 
 ![](https://github.com/user-attachments/assets/257f3902-4cc3-419c-96bc-a7d16465860f)          
 
-`/check-username` hat nur einen Übergabe-Parameter, aber diesmal mit GET. Die Response gibt eine Rückmeldung, ob der username noch frei ist.
+`/check-username` hat nur einen Übergabe-Parameter, aber diesmal mit GET. Die Response gibt eine Rückmeldung, ob der username noch frei ist.  
 
-`{"available":true}`
+`{"available":true}`     
+
+
+### Methoden: 
+
+- / per GET wird die Resource ID übergeben
+- /?id übergibt die guid per GET
+- /login übergibt die Anmeldedaten per POST, damit sie nicht in der url sichtbar sind.
+- /signup auch per POST mit dem gleichen Grund wie /login
+- /check-username übergibt per GET den angefragen username
+
 
 ### Übung 2.3 (Login-Bypass)    
 Die Überprüfung beim Login läuft im login Formular. Eine reine Prüfung im Browser kann man einfach umgehen, man schickst den Request  nicht über das Formular, sondern direkt. Dann wird die JS-Funktion nie ausgeführt.
