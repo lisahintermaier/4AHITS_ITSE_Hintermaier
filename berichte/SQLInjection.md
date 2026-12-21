@@ -200,3 +200,57 @@ Nun gibt man in der url wieder die Payload ein, aber diesmal für den Parameter 
 ![](https://github.com/user-attachments/assets/46818b63-8631-4856-9b4e-5f7f46e79978)       
 
 
+## Übung 2.5 (Gegenmaßnahmen):     
+
+Vermutete SQL-Abfrage nach dem Einsetzen des Payloads `') OR 1=1 -- ` im Passwort Feld:     
+
+`SELECT * FROM users WHERE username = 'max' AND password = HASH('') OR 1=1 -- ');`     
+
+Die Abfrage nach dem Einsetzen von ` ' OR 1=1 --` :     
+
+`SELECT id, item, item_order, user_id FROM todos WHERE user_id = 1 AND item LIKE '%' OR 1=1 -- %'; ` 
+
+
+Warum ist die `WHERE` - Bedingung für jede Zeile wahr:     
+`AND` bindet stärker als `OR`. Die Bedingung wird als so genommen:     
+`(... AND ...) OR 1=1`    
+
+Weil `1=1` immer wahr ist, ist die ganze Bedingung für jede Zeile wahr. `--`  kommentiert den Rest der Abfrage aus.  
+
+Warum ist eine clientseitige Prüfung keine Sicherheitsmaßnahme:        
+Die Prüfung läuft im Browser und lässt sich umgehen, zum Beispiel mit Burp Intercept oder über die DevTools. Sie dient nur der Benutzerfreundlichkeit.  
+ 
+Warum hat die serverseitige Prüfung nicht geholfen:    
+Geprüft wurde nur der `username`. `password` und `search` wurden nicht geprüft. Ein Filter ist außerdem nie vollständig. Solange die Eingabe per String-Verkettung in die SQL-Abfrage eingebaut wird, bleibt die Lücke bestehen.
+
+
+Wie können Prepared Statements die Injection verhindern: 
+Die SQL-Abfrage wird dabei mit Platzhaltern (?) an die Datenbank geschickt. Die Werte werden getrennt übergeben und immer als Daten behandelt, nie als SQL-Code.
+
+```ssh
+import sqlite3, hashlib
+
+def login(username, password):
+    conn = sqlite3.connect("app.db")
+    cur = conn.cursor()
+    pw_hash = hashlib.sha256(password.encode()).hexdigest()
+    cur.execute(
+        "SELECT id FROM users WHERE username = ? AND password_hash = ?",
+        (username, pw_hash),
+    )
+    user = cur.fetchone()
+    conn.close()
+    return user is not None
+	```        
+
+Mechanismen zur Überprüfung wer du bist und was du sehen darfst: 
+	
+Beide Prüfungen steckten in derselben angreifbaren SQL-Abfrage wie die Benutzereingabe. Deshalb ließen sich beide auf die gleiche Weise umgehen.
+
+|                    | Authentifizierung                     | Autorisierung                     |
+|--------------------|---------------------------------------|-----------------------------------|
+| **Frage**          | Wer bist du?                          | Was darfst du?                    |
+| **Hier**           | Login                                 | Suche                             |
+| **Umsetzung**      | SQL prüft `username` + `password`     | SQL-Bedingung `WHERE user_id = 1` |
+| **Umgangen durch** | `') OR 1=1 --`                        | `' OR 1=1 --`                     |
+
