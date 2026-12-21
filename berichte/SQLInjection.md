@@ -241,16 +241,16 @@ def login(username, password):
     user = cur.fetchone()
     conn.close()
     return user is not None
-	```        
+```        
 
 Mechanismen zur Überprüfung wer du bist und was du sehen darfst: 
 	
 Beide Prüfungen steckten in derselben angreifbaren SQL-Abfrage wie die Benutzereingabe. Deshalb ließen sich beide auf die gleiche Weise umgehen.
 
-|                    | Authentifizierung                     | Autorisierung                     |
-|--------------------|---------------------------------------|-----------------------------------|
-| **Frage**          | Wer bist du?                          | Was darfst du?                    |
-| **Hier**           | Login                                 | Suche                             |
-| **Umsetzung**      | SQL prüft `username` + `password`     | SQL-Bedingung `WHERE user_id = 1` |
-| **Umgangen durch** | `') OR 1=1 --`                        | `' OR 1=1 --`                     |
+|                | Authentifizierung                     | Autorisierung                     |
+|----------------|---------------------------------------|-----------------------------------|
+| Frage          | Wer bist du?                          | Was darfst du?                    |
+| Hier           | Login                                 | Suche                             |
+| Umsetzung      | SQL prüft `username` + `password`     | SQL-Bedingung `WHERE user_id = 1` |
+| Umgangen durch | `') OR 1=1 --`                        | `' OR 1=1 --`                     |
 
