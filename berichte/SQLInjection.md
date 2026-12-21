@@ -61,19 +61,21 @@ Sowohl `/login` , `/signup` als auch `/check-username` haben Formulare. Die Basi
 
 ### Methoden: 
 
-- / per GET wird die Resource ID übergeben
-- /?id übergibt die guid per GET
-- /login übergibt die Anmeldedaten per POST, damit sie nicht in der url sichtbar sind.
-- /signup auch per POST mit dem gleichen Grund wie /login
-- /check-username übergibt per GET den angefragen username
+- `/` per `GET` wird die Resource ID übergeben
+- `/?id` übergibt die guid per `GET`
+- `/login` übergibt die Anmeldedaten per `POST`, damit sie nicht in der url sichtbar sind.
+- `/signup` auch per `POST` mit dem gleichen Grund wie `/login`
+- `/check-username` übergibt per `GET` den angefragen `username 
 
 ### Resource ID:
 ![](https://github.com/user-attachments/assets/aba71590-1b59-4195-b93c-64b784e61f14)        
 
 Die Resource ID wird beim ersten Öffnen der Website in ein Cookie umgewandelt, damit immer die gleiche Datenbank adressiert wird. Sie wird bei jeder weiteren Request übergeben.
 
-` Cookie: session=
-.eJyrVirKTFGyUko1TTZPMzBM1U01MUzRNTG3SNa1NExL0zUxTjK3NDOyTEsySlLSUSpOLS7OzM-LR9ED0gLSAdKAor4WAPKeGsw.axxHjA.c3XMBV5DKss5q_Rp0a_CTw_VmCY`     
+```ssh
+Cookie: session=
+.eJyrVirKTFGyUko1TTZPMzBM1U01MUzRNTG3SNa1NExL0zUxTjK3NDOyTEsySlLSUSpOLS7OzM-LR9ED0gLSAdKAor4WAPKeGsw.axxHjA.c3XMBV5DKss5q_Rp0a_CTw_VmCY
+```    
 
 ### Erster Test:      
 
