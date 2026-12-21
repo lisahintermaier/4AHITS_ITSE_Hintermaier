@@ -130,14 +130,14 @@ Daraus wird die Payload konstruiert.
 - ' … schließt den string von password
 - ) … schließt die Klammern danach
 - OR 1=1 … ist immer true
-- -- … Kommentiert den Rest der Zeile (potentielle andere Bedingungen) aus und verhindert Syntax-Fehler. In sqlite ist nach dem -- ein ` ` nötig.
+- -- … Kommentiert den Rest der Zeile (potentielle andere Bedingungen) aus und verhindert Syntax-Fehler. In sqlite ist nach dem -- ein ' ' nötig.
 
 ### url-Encoded: 
 `%27%29+OR+1%3D1+--+`
 
 - `%27` … `'`
 - `%29` … `)`
-- `+` … ` `
+- `+` … ' '
 - `OR` … bleibt `OR`
 - `1` … bleibt `1`
 - `%3D` … `=`
@@ -175,3 +175,26 @@ Um alle Inhalte des users zu sehen kann man entweder die Query-Parameter bearbei
 ### Alle Einträge von jedem user: 
 
 Nun gibt man in der url wieder die Payload ein, aber diesmal für den Parameter `search`.
+
+` %27+OR+1%3D1+--+`
+
+#### Burp Suite:  
+
+` HHC-Flag`      
+
+![](https://github.com/user-attachments/assets/109b83b1-611a-4862-8c77-bf1ab2291f3a)           
+
+`X-HHC-Completion: true`     
+
+![](https://github.com/user-attachments/assets/45da7e8d-102b-48e7-bac7-6649ab3a4b93)      
+
+#### Browser: 
+
+` HHC-Flag`      
+
+![](https://github.com/user-attachments/assets/4c389e82-d891-47d6-ae67-4d79026c015b)       
+
+` Grüner Balken`      
+![](https://github.com/user-attachments/assets/46818b63-8631-4856-9b4e-5f7f46e79978)       
+
+
